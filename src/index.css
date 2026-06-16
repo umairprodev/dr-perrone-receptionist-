@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FEFCF8;
+    color: #1A2332;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .gold-divider {
+    @apply w-16 h-px bg-gradient-to-r from-transparent via-yellow-600 to-transparent mx-auto my-6;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-yellow-600 mb-3;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-yellow-600 to-yellow-500 text-white font-semibold px-8 py-4 rounded-full
+           hover:from-yellow-500 hover:to-yellow-400 transition-all duration-300
+           shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply border-2 border-yellow-600 text-yellow-700 font-semibold px-8 py-4 rounded-full
+           hover:bg-yellow-600 hover:text-white transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-cream-200 p-6;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-white border border-gray-100 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-700 shadow-sm max-w-xs;
+  }
+
+  .chat-bubble-user {
+    @apply bg-gradient-to-br from-yellow-600 to-yellow-500 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm max-w-xs ml-auto;
+  }
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9CA3AF;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Scroll animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar for chat */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: #F5EFE0;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #C49A47;
+  border-radius: 2px;
+}
+
+/* Online badge pulse */
+@keyframes onlinePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+.online-pulse {
+  animation: onlinePulse 2s ease-in-out infinite;
+}
